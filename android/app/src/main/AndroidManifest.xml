@@ -1,0 +1,138 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ─── Permissions ──────────────────────────────────────────────────── -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Required on Android 13+ (API 33+) to show notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Lets us ask the driver to exempt the app from battery optimisation.
+         Without the exemption, OEM process managers kill the tracking service
+         and throttle the WorkManager watchdog that is meant to restart it.
+         NOTE: Play restricts this permission to apps whose core function needs
+         it; a driver-tracking app qualifies but the listing must declare it. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- android:usesCleartextTraffic="false"
+         Every host this app talks to is already HTTPS: the API base URL, the
+         Google Maps web services, and the wa.me support link. The flag was
+         permitting plaintext app-wide for no host that needs it, which meant
+         a mistyped BASE_URL or a server-side redirect could put the driver's
+         bearer token on the wire in the clear.
+
+         android:allowBackup="false"
+         Auto Backup uploads the app's SharedPreferences to the driver's
+         Google Drive. Two of those files hold a credential: the Flutter-side
+         store, and driver_location_prefs, which the native location service
+         writes its own copy of the auth token into. Nothing in this app
+         depends on backup/restore, so it is disabled outright rather than
+         filtered — a selective rule would have to name both files, and the
+         native one is written from Kotlin where it is easy to miss. -->
+    <application
+        android:label="MyRide Driver"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:usesCleartextTraffic="false">
+
+        <!-- ─── Location Service ─────────────────────────────────────────── -->
+        <service
+            android:name=".native.DriverLocationService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="location"
+            android:stopWithTask="false" />
+
+        <!-- ─── Ride offer notification actions ──────────────────────────── -->
+        <!-- Not exported: only this app's own notification may trigger it. -->
+        <receiver
+            android:name=".native.RideActionReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- ─── Boot Receiver ────────────────────────────────────────────── -->
+        <receiver
+            android:name=".native.DriverBootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+
+        <!-- ─── Google Maps API Key ──────────────────────────────────────── -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${GOOGLE_MAPS_API_KEY}" />
+
+        <!-- ─── FCM: Default Notification Channel ───────────────────────── -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="high_importance_channel" />
+
+        <!-- ─── FCM: Default Notification Icon ──────────────────────────── -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_stat_ride" />
+
+        <!-- ─── Main Activity ────────────────────────────────────────────── -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+
+    </application>
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT" />
+            <data android:mimeType="text/plain" />
+        </intent>
+
+        <!-- Help & Support contact channels. Android 11+ hides apps the
+             package does not declare, and url_launcher resolves the intent
+             before firing it, so each scheme we launch is declared here. -->
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+        <!-- SOS: texting the driver's location to a trusted contact. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="sms" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+</manifest>

@@ -1,0 +1,147 @@
+{
+  "success": true,
+  "message": "Available ride fetched successfully",
+  "data": [
+    {
+      "parcelDetails": {
+        "receiverName": null,
+        "receiverPhone": null,
+        "parcelType": "PACKAGE",
+        "weightKg": 1,
+        "isFragile": false,
+        "pickupInstructions": null,
+        "deliveryInstructions": null,
+        "weightSurcharge": 0,
+        "fragileFee": 0
+      },
+      "pickup": {
+        "location": {
+          "type": "Point",
+          "coordinates": [78.3642288, 17.5441328]
+        },
+        "address": "G9V7+PP8, Bachupally"
+      },
+      "drop": {
+        "location": {
+          "type": "Point",
+          "coordinates": [78.38104539999999, 17.4503676]
+        },
+        "address": "2, Hitech City Rd, Patrika Nagar, Madhapur, Hyderabad, Telangana 500081, India"
+      },
+      "insurance": {
+        "included": true,
+        "label": "Trip insurance",
+        "amount": 10,
+        "coverageAmount": 100000,
+        "currency": "INR"
+      },
+      "dropChangeOtp": {
+        "required": false
+      },
+      "_id": "6ab68f7d0cb0ded9803471ae",
+      "rideId": "RIDE592796",
+      "userId": {
+        "_id": "6a9e7edb9baea472e26ef603",
+        "phone": "9876543212",
+        "name": "Customer New"
+      },
+      "driverId": "",
+      "vehicleId": "6a5b5dab7e0883ecefe09343",
+      "serviceType": "AC",
+      "category": "CITY",
+      "tripType": "ONE_WAY",
+      "scheduledPickupTime": "",
+      "returnDate": "",
+      "pickupCity": "hyderabad",
+      "dropCity": "",
+      "pickupState": "Telangana",
+      "dropState": "Telangana",
+      "isSameState": true,
+      "cityId": "6a5b5dab7e0883ecefe0933e",
+      "passengerGender": "MALE",
+      "driverGenderPreference": "ANY",
+      "pickupPoints": [
+        {
+          "address": "G9V7+PP8, Bachupally",
+          "label": "",
+          "name": "",
+          "coordinates": [78.3642288, 17.5441328]
+        },
+        {
+          "address": "JNTU College, National Highway 65, near JNTU College, Kukatpally Housing Board Colony, Dharma Reddy Colony Phase II, Kukatpally, Hyderabad, Telangana, India",
+          "label": "",
+          "name": "",
+          "coordinates": [78.3888094, 17.4986677]
+        }
+      ],
+      "dropPoints": [
+        {
+          "address": "2, Hitech City Rd, Patrika Nagar, Madhapur, Hyderabad, Telangana 500081, India",
+          "label": "",
+          "name": "",
+          "coordinates": [78.38104539999999, 17.4503676]
+        }
+      ],
+      "duration": 37,
+      "estimatedFare": 381,
+      "finalFare": null,
+      "rideFare": 371,
+      "rideCharge": 371,
+      "bookingFee": 0,
+      "gstPercentage": 0,
+      "gstAmount": 0,
+      "bookingFeesAndConvenienceCharges": 0,
+      "insuranceFee": 10,
+      "subscriptionDiscount": 0,
+      "tipAmount": 0,
+      "tollCharges": 0,
+      "parkingCharges": 0,
+      "waitingTimeMinutes": 0,
+      "waitingCharge": 0,
+      "nightCharge": 0,
+      "extraKm": 0,
+      "extraKmCharge": 0,
+      "isGeoFenceIntercity": false,
+      "rideActiveThroughout": false,
+      "currentRequestIndex": 0,
+      "searchRadiusKm": 5,
+      "isExpandedRadius": false,
+      "nightSafetyAlertSent": false,
+      "otp": "9296",
+      "status": "SEARCHING",
+      "pickupStatus": "ON_THE_WAY",
+      "paymentMethod": "CASH",
+      "walletAmountDeducted": 0,
+      "remainingAmountToPay": 381,
+      "secondaryPaymentMethod": null,
+      "paymentStatus": "PENDING",
+      "cancelledBy": "",
+      "cancellationReason": "",
+      "driverRating": 0,
+      "userRating": 0,
+      "requestedDrivers": [
+        {
+          "driverId": "6a9c168a28ea5ce8fc75ac9f",
+          "status": "PENDING",
+          "respondedAt": "",
+          "_id": "6ab68f7d0cb0ded9803471b1",
+          "requestedAt": "2026-09-25T15:13:01.566Z"
+        }
+      ],
+      "searchStartTime": "2026-09-25T15:13:01.089Z",
+      "routeCoordinates": [
+        { "lat": 17.5441328, "lng": 78.3642288 },
+        { "lat": 17.4503676, "lng": 78.38104539999999 }
+      ],
+      "dropChangeHistory": [],
+      "createdAt": "2026-09-25T15:13:01.093Z",
+      "updatedAt": "2026-09-25T15:13:01.569Z",
+      "__v": 1,
+      "totalTripFare": 381,
+      "collectCashAmount": 381,
+      "paymentLabel": "Cash Payment - Collect ₹381 Cash",
+      "pickupDistance": 0,
+      "dropDistance": 15.824
+    }
+  ]
+}

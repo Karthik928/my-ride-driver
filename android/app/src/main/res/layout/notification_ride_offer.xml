@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    Expanded / heads-up body for a ride offer.
+
+    A custom RemoteViews layout rather than BigTextStyle because BigTextStyle
+    offers no control over line spacing, text size or density — everything the
+    driver reads in two seconds while the phone is on a handlebar mount. This is
+    also why the layout leans on padding and lineSpacingExtra so heavily.
+
+    Only the RemoteViews-allowed widget set is used (LinearLayout, TextView,
+    ImageView, ProgressBar); a plain <View> would throw at inflate time inside
+    SystemUI. Text colours come from the androidx notification text appearances
+    so the card stays legible on both light and dark shades.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="2dp"
+    android:paddingBottom="12dp">
+
+    <!--
+        What kind of trip this is. Sits above the fare because it decides
+        whether the driver is collecting a person or a package — the fare only
+        matters once they know that.
+    -->
+    <TextView
+        android:id="@+id/offer_type"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:letterSpacing="0.06"
+        android:maxLines="1"
+        android:textAllCaps="true"
+        android:textAppearance="@style/TextAppearance.Compat.Notification.Info"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        tools:text="Parcel delivery · 10 kg · Fragile" />
+
+    <!-- Fare, and the seconds the driver has left to answer -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/offer_fare"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Compat.Notification.Title"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            tools:text="₹268" />
+
+        <TextView
+            android:id="@+id/offer_countdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Compat.Notification.Title"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            tools:text="45s" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/offer_meta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:letterSpacing="0.02"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.Compat.Notification.Info"
+        android:textSize="13sp"
+        tools:text="20 min · CASH" />
+
+    <ProgressBar
+        android:id="@+id/offer_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_marginTop="12dp"
+        android:max="60"
+        android:progress="60" />
+
+    <!-- Pickup -->
+    <LinearLayout
+        android:id="@+id/offer_pickup_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_marginTop="5dp"
+                android:contentDescription="@null"
+                android:src="@drawable/dot_pickup" />
+
+            <ImageView
+                android:layout_width="2dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/dot_connector"
+                android:contentDescription="@null" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/offer_pickup_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:letterSpacing="0.06"
+                android:maxLines="1"
+                android:textAllCaps="true"
+                android:textAppearance="@style/TextAppearance.Compat.Notification.Info"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="Pickup · nearby" />
+
+            <TextView
+                android:id="@+id/offer_pickup_address"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:lineSpacingExtra="3dp"
+                android:maxLines="2"
+                android:textAppearance="@style/TextAppearance.Compat.Notification.Title"
+                android:textSize="15sp"
+                tools:text="KRCR Colony Rd, Bachupally" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!--
+        Second pickup — only a CITY ride that collects from two places shows
+        this. Built like the pickup row, connector included, since the drop
+        still follows it. One line only: with this row showing, the pickup and
+        drop addresses drop to one line too (DriverNotificationHelper), which
+        keeps the card inside the height SystemUI allows a custom view.
+    -->
+    <LinearLayout
+        android:id="@+id/offer_pickup2_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_marginTop="5dp"
+                android:contentDescription="@null"
+                android:src="@drawable/dot_extra_pickup" />
+
+            <ImageView
+                android:layout_width="2dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/dot_connector"
+                android:contentDescription="@null" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/offer_pickup2_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:letterSpacing="0.06"
+                android:maxLines="1"
+                android:textAllCaps="true"
+                android:textAppearance="@style/TextAppearance.Compat.Notification.Info"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="Pickup 2" />
+
+            <TextView
+                android:id="@+id/offer_pickup2_address"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.Compat.Notification.Title"
+                android:textSize="15sp"
+                tools:text="JNTU College, National Highway 65" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Drop -->
+    <LinearLayout
+        android:id="@+id/offer_drop_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_marginTop="5dp"
+            android:contentDescription="@null"
+            android:src="@drawable/dot_drop" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/offer_drop_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:letterSpacing="0.06"
+                android:maxLines="1"
+                android:textAllCaps="true"
+                android:textAppearance="@style/TextAppearance.Compat.Notification.Info"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="Drop · 7.3 km trip" />
+
+            <TextView
+                android:id="@+id/offer_drop_address"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:lineSpacingExtra="3dp"
+                android:maxLines="2"
+                android:textAppearance="@style/TextAppearance.Compat.Notification.Title"
+                android:textSize="15sp"
+                tools:text="JNTU College, NH 65" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

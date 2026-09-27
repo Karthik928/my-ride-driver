@@ -1,0 +1,62 @@
+name: my_ride_driver
+description: "MyRide Driver mobile application."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  http: ^1.2.2
+  http_parser: ^4.1.2
+  image_picker: ^1.1.2
+  geolocator: ^14.0.3
+  google_maps_flutter: ^2.10.0
+  shared_preferences: ^2.3.0
+  # Keystore-backed storage for the auth token. SharedPreferences is a
+  # world-readable-to-root plaintext XML file and is swept up by Android Auto
+  # Backup; a long-lived driver credential belongs in neither.
+  flutter_secure_storage: ^9.2.2
+  url_launcher: ^6.3.2
+  permission_handler: ^12.0.3
+  firebase_core: ^4.11.0
+  firebase_messaging: ^16.4.1
+  flutter_local_notifications: ^22.0.1
+  qr_flutter: ^4.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+dependency_overrides:
+  # ✅ Force older package_info_plus — avoids cross-drive Kotlin bug
+  package_info_plus: 8.1.2
+  package_info_plus_platform_interface: 3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icons/
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/icons/car_big.png"
+  adaptive_icon_background: "#FFFFFF"
+  macos:
+    generate: true
+    image_path: "assets/icons/car_big.png"
+  web:
+    generate: true
+    image_path: "assets/icons/car_big.png"
+    background_color: "#FFFFFF"
+    theme_color: "#0B1B3A"
