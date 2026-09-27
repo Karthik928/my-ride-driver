@@ -1,7 +1,7 @@
 class Env {
   static const String baseUrl = String.fromEnvironment(
     'BASE_URL',
-    defaultValue: 'https://api.example.invalid',
+    defaultValue: 'https://api.example.co.in',
   );
 
   /// Key for the Google Maps **web service** calls — Geocoding and Directions,

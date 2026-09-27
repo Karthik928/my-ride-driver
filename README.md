@@ -11,7 +11,7 @@ platform application IDs are `com.karthik.myride.driver`.
 > Service credentials are intentionally **not** in this repository. The app will build and run, but
 > every backend-, maps-, and Firebase-dependent feature stays inert until you point it at projects
 > you own — see [Configuration](#configuration). The default API base URL is the reserved-invalid
-> host `https://api.example.invalid`, and the Google Maps web-service key defaults to empty.
+> host `https://api.example.co.in`, and the Google Maps web-service key defaults to empty.
 >
 > The launcher icon is generated from a generic vehicle illustration
 > (`assets/icons/car_big.png`). Replace it with original artwork before any release.
@@ -190,7 +190,7 @@ flutter run --dart-define=BASE_URL=https://your-api.example.com
 ```
 
 Running with no defines will start the app, but every network call will fail against
-`api.example.invalid` and the map will render blank.
+`api.example.co.in` and the map will render blank.
 
 ---
 
@@ -201,7 +201,7 @@ comes from an untracked Gradle properties file. **None of them have committed de
 
 | Value | How it is supplied | Default | Used by |
 | --- | --- | --- | --- |
-| `BASE_URL` | `--dart-define` | `https://api.example.invalid` | `Env.baseUrl`, and forwarded to the native service |
+| `BASE_URL` | `--dart-define` | `https://api.example.co.in` | `Env.baseUrl`, and forwarded to the native service |
 | `GOOGLE_MAPS_KEY` | `--dart-define` | *(empty)* | Geocoding + Directions web-service calls in `MapUtils` |
 | `GOOGLE_MAPS_API_KEY` | `android/local.properties` | *(empty)* | `GoogleMap` widget rendering on Android |
 
